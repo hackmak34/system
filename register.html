@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSystem Registration</title>
+</head>
+<body>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #e6f2e6; /* light green background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 140px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    width: 350px;
+}
+
+h2 {
+    text-align: center;
+    color: #4CAF50; /* green */
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    color: #3e8e41;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+    <div class="container">
+        <div style="background:#2e7d32; color:white; padding:20px; text-align:center; 
+            font-size:24px; font-weight:bold; border-bottom:4px solid #1b5e20;">
+        <h1 style="margin:0; font-size:18px; letter-spacing:1px;">AgriPro: Farm Machinery Access System</h1>
+    </div>
+    <br>
+        <h2>Registration</h2>
+        <!-- Form will dynamically submit to farmer/admin PHP -->
+        <form id="registerForm" method="POST">
+            <label for="role">Select Role:</label>
+            <select id="role" name="role" required>
+                <option value="">--Select Role--</option>
+                <option value="farmer">Farmer</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" required>
+
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" required>
+
+            <label for="birthdate">Birthdate:</label>
+            <input type="date" id="birthdate" name="birthdate" required>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="text" id="mobile" name="mobile" required>
+
+            <label for="email">Gmail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <div id="adminFields" class="hidden">
+                <label for="daNumber">Department of Agriculture Number:</label>
+                <input type="text" id="daNumber" name="daNumber" placeholder="Enter DA Number">
+            </div>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have an account? <a href="index.html">Login here</a></p>
+    </div>
+
+    <script>
+        const roleSelect = document.getElementById('role');
+        const adminFields = document.getElementById('adminFields');
+        const form = document.getElementById('registerForm');
+
+        // Show/hide admin fields
+        roleSelect.addEventListener('change', () => {
+            if(roleSelect.value === 'admin') {
+                adminFields.classList.remove('hidden');
+            } else {
+                adminFields.classList.add('hidden');
+            }
+        });
+
+        // Dynamically change form action based on role
+        form.addEventListener('submit', (e) => {
+            if(roleSelect.value === "farmer") {
+                form.action = "php/register_farmer.php";
+            } else if(roleSelect.value === "admin") {
+                form.action = "php/register_admin.php";
+            } else {
+                e.preventDefault();
+                alert("Please select a role.");
+            }
+        });
+    </script>
+</body>
+</html>

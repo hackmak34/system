@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSystem Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div style="background:#2e7d32; color:white; padding:20px; text-align:center; 
+            font-size:24px; font-weight:bold; border-bottom:4px solid #1b5e20;">
+        <h1 style="margin:0; font-size:18px; letter-spacing:1px;">AgriPro: Farm Machinery Access System</h1>
+    </div>
+    <br>
+        <h2>Login</h2>
+        <form id="loginForm" method="POST" action="php/login.php">
+            <label for="role">Select Role:</label>
+            <select id="role" name="role" required>
+                <option value="">--Select Role--</option>
+                <option value="farmer">Farmer</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <label for="identifier">Mobile Number / Gmail:</label>
+            <input type="text" id="identifier" name="identifier" placeholder="Enter Mobile or Gmail" required>
+
+            <div id="adminFields" class="hidden">
+                <label for="daNumber">Department of Agriculture Number:</label>
+                <input type="text" id="daNumber" name="daNumber" placeholder="Enter DA Number">
+            </div>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+
+    <script>
+        const roleSelect = document.getElementById('role');
+        const adminFields = document.getElementById('adminFields');
+
+        roleSelect.addEventListener('change', () => {
+            if(roleSelect.value === 'admin') {
+                adminFields.classList.remove('hidden');
+            } else {
+                adminFields.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
